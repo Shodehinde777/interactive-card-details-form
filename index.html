@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200;400;500;600;700;800;1,200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Young+Serif&display=swap"
+      rel="stylesheet"
+    />
+
+    <script defer src="script.js"></script>
+    <title>Frontend Mentor | Interactive card details form</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html {
+        font-size: 62.5%;
+        overflow-x: hidden;
+        /*does NOT work on safari(browser)*/
+        scroll-behavior: smooth;
+      }
+      .container {
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 10rem 5rem;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        font-optical-sizing: auto;
+        font-style: normal;
+        /* background-color: hsl(235, 18%, 26%); */
+      }
+      .first {
+        position: relative;
+        z-index: 1;
+      }
+      .first::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100vw;
+        width: 110vw;
+        top: -10rem;
+        bottom: -30rem;
+        /* height: 50rem; */
+        /* background-color: hsl(278, 68%, 11%); */
+
+        background: linear-gradient(
+          to bottom,
+          hsl(278, 68%, 11%),
+          hsl(278, 94%, 30%)
+        );
+        z-index: -1;
+      }
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* two equal columns */
+        gap: 10rem; /* space between the two sections */
+        align-items: start;
+      }
+
+      .main-card {
+        position: relative;
+        border: 1px solid inherit;
+        border-radius: 7px;
+        width: 100%;
+        padding: 3rem 3rem;
+        /*
+        background: linear-gradient(
+          135deg,
+          hsl(249, 99%, 64%) 0%,
+          hsl(278, 94%, 30%) 30%,
+          hsl(249, 99%, 64%) 60%,
+
+          hsl(278, 94%, 30%) 80%
+        ); */
+
+        background-image: url(images/bg-card-front.png);
+      }
+      .main-card,
+      .back-card {
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+      }
+      .card-content {
+        transform: translateY(2rem);
+      }
+      .down-flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 1rem;
+      }
+      .main-number {
+        font-size: 1.4rem;
+        /* font-weight: 700; */
+        margin-left: -1rem;
+        color: #ddd;
+      }
+      .your-name {
+        margin-left: -1rem;
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        color: #ddd;
+      }
+      .dates {
+        font-size: 0.8rem;
+        color: #eee;
+      }
+
+      .card-circles {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+      .big-circle {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        background-color: #fff; /* or use `inherit` */
+        /* margin-bottom: 2rem; */
+      }
+      .small-circle {
+        width: 1rem;
+        height: 1rem;
+        border: 1px solid #fff;
+        border-radius: 50%;
+        background-color: inherit;
+      }
+      .back-card {
+        border: 1px solid inherit;
+        background-color: #eee;
+        border-radius: 7px;
+        width: 100%;
+        transform: translateX(4rem);
+        /* padding: 2.6rem 2rem; */
+        padding-top: 2.5rem;
+        padding-bottom: 1.3rem;
+        margin-top: 2rem;
+      }
+      .card-line {
+        width: 100%;
+        height: 2rem;
+        /* transform: translateX(-3rem); */
+        background-color: #000000cf;
+        margin-top: -1.6rem;
+      }
+      .card-exp-mm,
+      .card-exp-yy {
+        margin: 0;
+      }
+      .broken {
+        transform: translateX(6rem);
+        max-width: 10rem;
+      }
+      .cvc {
+        text-align: right;
+        color: #fff;
+        font-size: 0.8rem;
+      }
+      .cvc-div {
+        background-color: #ccc;
+
+        margin-top: 1rem;
+
+        /* width: 14rem; */
+        padding: 0.4rem 1.4rem;
+        margin: 1.4rem 2rem;
+      }
+      .broken-lines {
+        display: flex;
+        gap: 0.5rem;
+        /* width: 100%; */
+        margin-top: 0.3rem;
+      }
+
+      .line {
+        height: 0.2rem;
+        background-color: #ccc;
+        /* border-radius: 0.5rem; */
+      }
+
+      .long {
+        width: 40%;
+      }
+
+      .medium {
+        width: 10%;
+      }
+
+      .short {
+        width: 10%;
+      }
+
+      .broken-lines-two {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.4rem;
+      }
+
+      .lines {
+        height: 0.2rem;
+        background-color: #ccc;
+        /* border-radius: 0.5rem; */
+      }
+
+      .longs {
+        width: 30%;
+      }
+
+      .mediums {
+        width: 20%;
+      }
+
+      .shorts {
+        width: 10%;
+      }
+
+      .second {
+        margin-top: 4rem;
+      }
+
+      input {
+        width: 100%;
+        height: 2.6rem;
+        /* padding-right: 4.2rem; space for suffix */
+        font-size: 1rem;
+        padding-left: 0.6rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+        box-sizing: border-box;
+      }
+      input::placeholder {
+        color: #ddd;
+      }
+      input:focus {
+        outline: none;
+      }
+      .error-message {
+        color: red;
+        font-size: 0.75rem;
+        margin-top: 0.75rem;
+      }
+
+      input.error {
+        border: 1px solid red;
+      }
+
+      .label-flex {
+        display: flex;
+        align-items: center;
+      }
+      .form-groups {
+        display: flex;
+        align-items: center;
+      }
+      .exp-cvc {
+        display: flex;
+        align-items: center;
+        gap: 8.5rem;
+        margin-top: 2rem;
+      }
+      .we {
+        margin-right: 0.6rem;
+      }
+      /* .form-group {
+        margin-bottom: 1rem;
+      } */
+      .card {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+      }
+      .form-btn,
+      .cont-btn {
+        width: 100%;
+        padding: 0.8rem;
+        margin-top: 1rem;
+        background-color: hsl(278, 68%, 11%);
+        color: #fff;
+        font-size: 0.8rem;
+        border: none;
+        border-radius: 5px;
+        margin-bottom: 2rem;
+        cursor: pointer;
+        display: block; /* ✅ more appropriate for width: 100% */
+      }
+
+      .form-btn:hover {
+        background-color: hsla(278, 50%, 37%, 0.235);
+      }
+      .cont-btn:hover {
+        background-color: hsla(278, 50%, 37%, 0.235);
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      span {
+        margin-left: 1rem;
+      }
+      h2 {
+        margin-top: 1rem;
+        text-align: center;
+        text-transform: uppercase;
+        font-size: 1.3rem;
+      }
+      .img-tick {
+        width: 3rem;
+        transform: translateX(8rem);
+      }
+      .added {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #bbb;
+        margin-top: 0.7rem;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+
+    <link href="queries.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="main-grid">
+        <div class="first">
+          <div class="bg-decoration"></div>
+
+          <div class="main-card">
+            <div class="card-circles">
+              <div class="big-circle"></div>
+              <div class="small-circle"></div>
+            </div>
+            <div class="card-content">
+              <p class="main-number">0000 0000 0000 0000</p>
+              <div class="down-flex">
+                <p class="your-name">Jane Appleseed</p>
+                <p class="dates">
+                  <span class="card-exp-mm">00</span>/<span class="card-exp-yy"
+                    >00</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+          <section class="card-wrapper">
+            <div class="back-card">
+              <div class="card-line"></div>
+              <div class="cvc-div">
+                <p class="cvc">000</p>
+              </div>
+              <div class="broken">
+                <div class="broken-lines">
+                  <div class="line long"></div>
+                  <div class="line short"></div>
+                  <div class="line medium"></div>
+                </div>
+                <div class="broken-lines-two">
+                  <div class="lines shorts"></div>
+                  <div class="lines longs"></div>
+                  <div class="lines mediums"></div>
+                </div>
+              </div>
+              <div class="broken">
+                <div class="broken-lines">
+                  <div class="line short"></div>
+                  <div class="line medium"></div>
+                  <div class="line long"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="second">
+          <form class="form" novalidate>
+            <div class="form-group">
+              <label class="card" for="text"> Cardholder Name</label>
+              <input
+                type="text"
+                name="text"
+                id="text"
+                placeholder="e.g Jane Appleseed"
+              />
+              <p class="error-name error-message"></p>
+            </div>
+            <div class="form-group">
+              <label class="card" for="number"> Card Number </label>
+              <input
+                type="text"
+                name="number"
+                id="number"
+                placeholder=" e.g.1234 5678 9123 0000"
+              />
+              <p class="error-number error-message"></p>
+            </div>
+
+            <div class="exp-cvc">
+              <label class="card" for="hav">
+                Exp. Date <span>(MM/YY)</span>
+              </label>
+              <label class="card" for="hav"> CVC</label>
+            </div>
+
+            <div class="label-flex">
+              <div class="form-groups">
+                <div class="we">
+                  <input type="text" id="exp-mm" placeholder=" MM" />
+                  <p class="error-mm error-message"></p>
+                </div>
+                <div class="we">
+                  <input type="text" id="exp-yy" placeholder=" YY" />
+                  <p class="error-yy error-message"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="cvc"
+                  name="cvc"
+                  maxlength="4"
+                  inputmode="numeric"
+                  placeholder="e.g. 123"
+                />
+                <p class="error-cvc error-message"></p>
+              </div>
+            </div>
+            <button type="submit" class="form-btn">Confirm</button>
+          </form>
+          <div class="success hidden">
+            <img class="img-tick" src="images/icon-complete.svg" //
+            alt="tick-symbol" />
+            <h2>Thank you!</h2>
+
+            <p class="added">We've added your card details</p>
+            <button class="cont-btn">Continue</button>
+          </div>
+          <!-- Completed state start -->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
