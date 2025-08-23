@@ -398,6 +398,7 @@
                 name="text"
                 id="text"
                 placeholder="e.g Jane Appleseed"
+                required
               />
               <p class="error-name error-message"></p>
             </div>
@@ -408,6 +409,7 @@
                 name="number"
                 id="number"
                 placeholder=" e.g.1234 5678 9123 0000"
+                required
               />
               <p class="error-number error-message"></p>
             </div>
@@ -422,11 +424,11 @@
             <div class="label-flex">
               <div class="form-groups">
                 <div class="we">
-                  <input type="text" id="exp-mm" placeholder=" MM" />
+                  <input type="text" id="exp-mm" placeholder=" MM" required />
                   <p class="error-mm error-message"></p>
                 </div>
                 <div class="we">
-                  <input type="text" id="exp-yy" placeholder=" YY" />
+                  <input type="text" id="exp-yy" placeholder=" YY" required />
                   <p class="error-yy error-message"></p>
                 </div>
               </div>
@@ -436,9 +438,10 @@
                   type="text"
                   id="cvc"
                   name="cvc"
-                  maxlength="4"
+                  maxlength="3"
                   inputmode="numeric"
                   placeholder="e.g. 123"
+                  required
                 />
                 <p class="error-cvc error-message"></p>
               </div>

@@ -36,16 +36,36 @@ class Intercard {
     });
 
     this._numberInput.addEventListener("input", () => {
-      const number = this._numberInput.value.trim();
+      //strip spaces first
+      let number = this._numberInput.value.replace(/\s+/g, "").trim();
       const errorEl = document.querySelector(".error-number");
-      this._cardNumber.textContent = number || "0000 0000 0000 0000";
 
+      //only digits
       if (!/^\d*$/.test(number)) {
         errorEl.textContent = "Wrong format, numbers only";
         this._numberInput.classList.add("error");
       } else {
         errorEl.textContent = "";
         this._numberInput.classList.remove("error");
+      }
+
+      // limit to 16 digits
+      if (number.length > 16) {
+        number = number.slice(0, 16);
+      }
+
+      // format with spaces every 4 digits
+      const formatted = number.replace(/(.{4})/g, "$1 ").trim();
+
+      // update UI
+      this._numberInput.value = formatted;
+      this._cardNumber.textContent = formatted || "0000 0000 0000 0000";
+
+      // show error if not complete
+      if (number.length > 0 && number.length < 16) {
+        errorEl.textContent = "Card number must be 16 digits";
+      } else {
+        errorEl.textContent = "";
       }
     });
 
@@ -54,6 +74,7 @@ class Intercard {
       const errorEl = document.querySelector(".error-mm");
       this._cardMonthly.textContent = month || "00";
 
+      //blank
       if (month === "") {
         errorEl.textContent = "Can't be blank";
         this._monthInput.classList.add("error");
@@ -61,6 +82,25 @@ class Intercard {
         errorEl.textContent = "";
         this._monthInput.classList.remove("error");
       }
+
+      //only digits
+      if (!/^\d*$/.test(month)) {
+        errorEl.textContent = "Wrong format, numbers only";
+        this._monthInput.classList.add("error");
+        return;
+      }
+
+      //valid range 01-12
+      const num = parseInt(month, 10);
+      if (num < 1 || num > 12) {
+        errorEl.textContent = "Must be between 01 and 12";
+        this._monthInput.classList.add("error");
+        return;
+      }
+
+      //valid
+      errorEl.textContent = "";
+      this._monthInput.classList.remove("error");
     });
 
     this._yearInput.addEventListener("input", () => {
@@ -68,6 +108,7 @@ class Intercard {
       const errorEl = document.querySelector(".error-yy");
       this._cardYearly.textContent = year || "00";
 
+      //blank
       if (year === "") {
         errorEl.textContent = "Can't be blank";
         this._yearInput.classList.add("error");
@@ -75,6 +116,32 @@ class Intercard {
         errorEl.textContent = "";
         this._yearInput.classList.remove("error");
       }
+
+      //only digits
+      if (!/^\d*$/.test(year)) {
+        errorEl.textContent = "Wrong format, numbers only";
+        this._yearInput.classList.add("error");
+        return;
+      }
+
+      //must be 2 digits
+      if (year.length !== 2) {
+        errorEl.textContent = "Must be 2 digits";
+        this._yearInput.classList.add("error");
+        return;
+      }
+
+      // expiry date
+      const currentYear = new Date().getFullYear() % 100; // 2025 to just 25
+      if (parseInt(year, 10) < currentYear) {
+        errorEl.textContent = "Card expired";
+        this._yearInput.classList.add("error");
+        return;
+      }
+
+      //valid
+      errorEl.textContent = "";
+      this._yearInput.classList.remove("error");
     });
 
     this._cvcInput.addEventListener("input", () => {
@@ -104,15 +171,48 @@ class Intercard {
 
       const onlyNumbers = /^\d+$/;
 
-      const allValid =
-        name !== "" &&
-        onlyNumbers.test(number) &&
-        month !== "" &&
-        year !== "" &&
-        cvc !== "";
+      let isValid = true;
 
-      if (allValid) {
-        // 👇 hide form and show success
+      // name validation
+      if (name === "") {
+        document.querySelector(".error-name").textContent = "Can't be blank";
+        this._nameInput.classList.add("error");
+        isValid = false;
+      }
+
+      // number validation
+      if (!onlyNumbers.test(number) || number.length !== 16) {
+        document.querySelector(".error-number").textContent =
+          // "Must be 16 digits";
+          "Card number must be 16 digits";
+        this._numberInput.classList.add("error");
+        isValid = false;
+      }
+
+      //month validation
+      const monthNum = parseInt(month, 10);
+      if (!onlyNumbers.test(month) || monthNum < 1 || monthNum > 12) {
+        document.querySelector(".error-mm").textContent = "can't be blank";
+        this._monthInput.classList.add("error");
+        isValid = false;
+      }
+
+      //  year validation
+      if (!onlyNumbers.test(year) || year.length !== 2) {
+        document.querySelector(".error-yy").textContent = "can't be blank";
+        this._yearInput.classList.add("error");
+        isValid = false;
+      }
+
+      //cvc validation
+      if (!onlyNumbers.test(cvc) || cvc.length !== 3) {
+        document.querySelector(".error-cvc").textContent = "Can't be blank";
+        this._cvcInput.classList.add("error");
+        isValid = false;
+      }
+
+      // ✅ If everything is valid
+      if (isValid) {
         this._parentElement.classList.add("hidden");
         this._success.classList.remove("hidden");
       }
